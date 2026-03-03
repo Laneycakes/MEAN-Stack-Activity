@@ -1,0 +1,45 @@
+<p>Books Application</p>
+
+<div class="form-section">
+  <input id="newBook" placeholder="Title">
+  <input id="newDesc" placeholder="Description">
+  <input id="newPrice" placeholder="Book Price">
+  <input id="newAuthor" placeholder="Author">
+  <input id="newGenre" placeholder="Genre">
+  <div class="error-msg" id="formError">Please fill in all fields before adding a book.</div>
+  <button (click)="addBook()">Add Book</button>
+</div>
+
+<div class="books-section">
+  @for (book of books; track book.id) {
+    <div class="book-card">
+      @if (editingId === book.id) {
+        <div class="edit-fields">
+          <input class="edit-input" [(ngModel)]="editData.title" placeholder="Title">
+          <input class="edit-input" [(ngModel)]="editData.author" placeholder="Author">
+          <input class="edit-input" [(ngModel)]="editData.desc" placeholder="Description">
+          <input class="edit-input" [(ngModel)]="editData.genre" placeholder="Genre">
+          <input class="edit-input" [(ngModel)]="editData.price" placeholder="Price">
+        </div>
+        <div class="card-actions">
+          <button class="save-btn" (click)="saveEdit(book.id)">Save</button>
+          <button class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+        </div>
+      } @else {
+        <div class="book-title">{{ book.title }}</div>
+        <div class="book-author">by {{ book.author }}</div>
+        <div class="book-desc">{{ book.desc }}</div>
+        <div class="book-genre">{{ book.genre }}</div>
+        <div class="book-price">₱{{ book.price }}</div>
+        <div class="card-actions">
+          <button class="edit-btn" (click)="startEdit(book)">Edit</button>
+          <button class="delete-btn" (click)="deleteBook(book.id)">Delete</button>
+        </div>
+      }
+    </div>
+  } @empty {
+    <p class="empty-msg">No books available</p>
+  }
+</div>
+
+<router-outlet />
